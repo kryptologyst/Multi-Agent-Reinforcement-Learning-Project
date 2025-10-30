@@ -1,0 +1,40 @@
+experiment_name: "grid_race_ppo_vs_dqn"
+environment:
+  name: "grid_race"
+  params:
+    size: 5
+    n_agents: 2
+    mode: "competitive"
+    max_steps: 50
+
+agents:
+  "0":
+    algorithm: "ppo"
+    params:
+      learning_rate: 3e-4
+      batch_size: 64
+      gamma: 0.99
+      clip_ratio: 0.2
+      ppo_epochs: 4
+      gae_lambda: 0.95
+      value_loss_coef: 0.5
+      entropy_coef: 0.01
+      max_grad_norm: 0.5
+
+  "1":
+    algorithm: "dqn"
+    params:
+      learning_rate: 1e-3
+      batch_size: 64
+      gamma: 0.99
+      epsilon_start: 1.0
+      epsilon_end: 0.01
+      epsilon_decay: 0.995
+      target_update_freq: 100
+      buffer_size: 10000
+
+training:
+  episodes: 1000
+  max_steps: 100
+  save_frequency: 100
+  eval_frequency: 50

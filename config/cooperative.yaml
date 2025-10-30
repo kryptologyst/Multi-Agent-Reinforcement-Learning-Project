@@ -1,0 +1,42 @@
+experiment_name: "cooperative_navigation"
+environment:
+  name: "cooperative_nav"
+  params:
+    size: 6
+    n_agents: 3
+    mode: "cooperative"
+    max_steps: 100
+
+agents:
+  "0":
+    algorithm: "ppo"
+    params:
+      learning_rate: 3e-4
+      batch_size: 64
+      gamma: 0.99
+      clip_ratio: 0.2
+      ppo_epochs: 4
+
+  "1":
+    algorithm: "ppo"
+    params:
+      learning_rate: 3e-4
+      batch_size: 64
+      gamma: 0.99
+      clip_ratio: 0.2
+      ppo_epochs: 4
+
+  "2":
+    algorithm: "ppo"
+    params:
+      learning_rate: 3e-4
+      batch_size: 64
+      gamma: 0.99
+      clip_ratio: 0.2
+      ppo_epochs: 4
+
+training:
+  episodes: 2000
+  max_steps: 150
+  save_frequency: 200
+  eval_frequency: 100
